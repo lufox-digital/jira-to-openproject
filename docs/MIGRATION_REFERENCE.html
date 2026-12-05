@@ -4,31 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>J2O Migration Reference | Lufox • Jira → OpenProject</title>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/lufox_kopf_blau-favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,1,0&display=block" rel="stylesheet">
     <style>
         :root {
-            /* Netresearch Brand Colors */
-            --turquoise: #2F99A4;
-            --orange: #FF4D00;
-            --anthracite: #585961;
-            --light-grey: #CCCDCC;
-            --white: #FFFFFF;
+            /* Lufox design tokens (light surface) */
+            --lx-surface-100: #F5F3EE;
+            --lx-surface-000: #FFFFFF;
+            --lx-surface-inverse: #15171C;
+            --lx-ink: #15171C;
+            --lx-ink-muted: #3D4048;
+            --lx-ink-subtle: #5F626A;
+            --lx-ink-subtle-dark: #9A9DA4;
+            --lx-line: #15171C1F;
+            --lx-line-strong: #15171C;
+            --lx-brand-blue: #2563EB;
+            --lx-brand-blue-light: #60A5FA;
+            --lx-brand-blue-tint: rgba(37, 99, 235, 0.08);
+            --lx-on-blue: #FFFFFF;
+            --lx-focus-ring: #2563EB;
+            --lx-ring-hover: inset 0 0 0 1.5px #15171C;
 
-            /* Semantic mappings */
-            --primary: #2F99A4;
-            --accent: #FF4D00;
-            --text-dark: #585961;
-            --text-muted: #7a7a82;
-            --border-subtle: #CCCDCC;
-            --light-bg: #FAFAFA;
-            --light-gray: #F5F5F5;
+            --lx-font-display: Manrope, "Helvetica Neue", Arial, sans-serif;
+            --lx-font-text: "IBM Plex Sans", system-ui, sans-serif;
+            --lx-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+            --lx-radius-sm: 4px;
 
-            /* Extended palette */
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
-            --info: #2F99A4;
-            --card-shadow: rgba(47, 153, 164, 0.1);
+            /* Status colours (functional, not brand colours) */
+            --lx-success: #28a745;
+            --lx-success-text: #1a683d;
+            --lx-warning: #ffc107;
+            --lx-danger: #dc3545;
         }
 
         * {
@@ -42,23 +49,49 @@
         }
 
         body {
-            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--white);
-            color: var(--anthracite);
+            font-family: var(--lx-font-text);
+            background: var(--lx-surface-100);
+            color: var(--lx-ink);
             line-height: 1.6;
             font-size: 16px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Typography - Netresearch: Raleway for headlines, Open Sans for body */
+        /* Typography - Lufox: Manrope for headlines, IBM Plex Sans for body */
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Raleway', Arial, sans-serif;
-            font-weight: 600;
+            font-family: var(--lx-font-display);
+            font-weight: 700;
             line-height: 1.3;
-            color: var(--anthracite);
+            color: var(--lx-ink);
         }
 
         code, pre, .mono {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--lx-font-mono);
+        }
+
+        .material-symbols-rounded {
+            font-family: 'Material Symbols Rounded', sans-serif;
+            font-weight: normal;
+            font-style: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 20;
+        }
+
+        /* Without the icon font the ligature names stay hidden */
+        html:not(.icons-ready) .material-symbols-rounded,
+        html:not(.icons-ready) .search-box::before {
+            visibility: hidden;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--lx-focus-ring);
+            outline-offset: 3px;
         }
 
         /* Layout */
@@ -68,25 +101,11 @@
             padding: 0 2rem;
         }
 
-        /* Header - Netresearch turquoise */
+        /* Header - Lufox: logo on the page surface */
         header {
-            background: var(--turquoise);
-            border-bottom: none;
-            padding: 3rem 0;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(47, 153, 164, 0.3);
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
-            pointer-events: none;
+            background: var(--lx-surface-100);
+            border-bottom: 1px solid var(--lx-line);
+            padding: 2rem 0;
         }
 
         .header-content {
@@ -98,34 +117,28 @@
 
         .logo {
             display: flex;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
             gap: 1rem;
         }
 
-        .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: #195660;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
+        .logo-mark {
+            display: block;
+            height: 32px;
+            width: auto;
         }
 
         .logo-text h1 {
-            font-size: 1.75rem;
-            color: white;
-            letter-spacing: -0.5px;
+            font-size: clamp(2rem, 3.2vw, 2.75rem);
+            font-weight: 800;
+            color: var(--lx-ink);
+            letter-spacing: -0.03em;
+            line-height: 1.12;
         }
 
         .logo-text span {
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.8);
-            font-family: 'Lora', serif;
+            font-size: 1rem;
+            color: var(--lx-ink-muted);
         }
 
         /* Search */
@@ -137,44 +150,50 @@
         .search-box input {
             width: 100%;
             padding: 0.75rem 1rem 0.75rem 2.75rem;
-            background: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 8px;
-            color: #29343b;
-            font-family: 'Lora', serif;
-            font-size: 0.9375rem;
-            transition: border-color 0.2s, background-color 0.2s;
+            background: var(--lx-surface-000);
+            border: 1px solid var(--lx-line);
+            border-radius: var(--lx-radius-sm);
+            color: var(--lx-ink);
+            font-family: var(--lx-font-text);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .search-box input:focus {
-            outline: none;
-            border-color: var(--orange);
-            background: #fff;
+            outline: 2px solid var(--lx-focus-ring);
+            outline-offset: 3px;
+            border-color: var(--lx-ink);
         }
 
-        /* Links - Netresearch: turquoise default, orange hover */
+        /* Links - Lufox: brand blue, underline on hover */
         a {
-            color: var(--turquoise);
+            color: var(--lx-brand-blue);
             text-decoration: none;
             transition: color 0.15s;
         }
 
         a:hover {
-            color: var(--orange);
+            color: var(--lx-ink);
+            text-decoration: underline;
         }
 
         .search-box input::placeholder {
-            color: #59656a;
+            color: var(--lx-ink-subtle);
         }
 
         .search-box::before {
-            content: '🔍';
+            content: 'search';
+            font-family: 'Material Symbols Rounded', sans-serif;
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 20;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
             position: absolute;
-            left: 1rem;
+            left: 0.875rem;
             top: 50%;
             transform: translateY(-50%);
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
+            color: var(--lx-ink-subtle);
+            font-size: 1.25rem;
+            line-height: 1;
         }
 
         /* Main layout */
@@ -200,9 +219,8 @@
         }
 
         .sidebar::-webkit-scrollbar-thumb {
-            background: var(--turquoise);
+            background: var(--lx-ink-subtle);
             border-radius: 2px;
-            opacity: 0.5;
         }
 
         .nav-section {
@@ -210,10 +228,10 @@
         }
 
         .nav-section-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
+            font-family: var(--lx-font-display);
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--lx-ink);
             margin-bottom: 0.75rem;
             padding-left: 0.75rem;
         }
@@ -223,21 +241,22 @@
             align-items: center;
             gap: 0.75rem;
             padding: 0.625rem 0.75rem;
-            color: var(--mid-gray);
+            color: var(--lx-ink-muted);
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: var(--lx-radius-sm);
             font-size: 0.9375rem;
             transition: color 0.15s, background-color 0.15s;
         }
 
         .nav-link:hover {
-            background: var(--light-gray);
-            color: var(--text-dark);
+            background: var(--lx-surface-000);
+            color: var(--lx-ink);
+            text-decoration: none;
         }
 
         .nav-link.active {
-            background: var(--turquoise);
-            color: white;
+            background: var(--lx-brand-blue);
+            color: var(--lx-on-blue);
         }
 
         .nav-icon {
@@ -246,7 +265,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.875rem;
+            font-size: 1.25rem;
         }
 
         /* Content area */
@@ -266,31 +285,33 @@
             gap: 1rem;
             margin-bottom: 2rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--lx-line);
         }
 
         .section-number {
             width: 40px;
             height: 40px;
-            background: var(--turquoise);
-            color: white;
-            border-radius: 10px;
+            background: var(--lx-brand-blue);
+            color: var(--lx-on-blue);
+            border-radius: var(--lx-radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Raleway', sans-serif;
+            font-family: var(--lx-font-display);
             font-weight: 700;
             font-size: 1.125rem;
         }
 
         .section-title h2 {
-            font-size: 1.5rem;
-            color: var(--anthracite);
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--lx-ink);
         }
 
         .section-title span {
             font-size: 0.875rem;
-            color: var(--text-muted);
+            color: var(--lx-ink-muted);
         }
 
         /* Cards */
@@ -302,21 +323,17 @@
         }
 
         .card {
-            background: white;
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
+            background: var(--lx-surface-000);
+            border-radius: var(--lx-radius-sm);
             padding: 1.5rem;
-            box-shadow: 0 2px 8px var(--card-shadow);
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .card { transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
-            .card:hover { transform: translateY(-2px); }
+            .card { transition: box-shadow 0.2s; }
         }
 
         .card:hover {
-            border-color: var(--turquoise);
-            box-shadow: 0 8px 25px var(--card-shadow);
+            box-shadow: var(--lx-ring-hover);
         }
 
         .card-header {
@@ -329,25 +346,25 @@
         .card-icon {
             width: 36px;
             height: 36px;
-            border-radius: 8px;
+            border-radius: var(--lx-radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.125rem;
+            font-size: 1.375rem;
         }
 
-        .card-icon.orange { background: #ffede5; color: #943900; }
-        .card-icon.blue { background: rgba(47, 153, 164, 0.1); color: var(--turquoise); }
-        .card-icon.green { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .card-icon.orange { background: var(--lx-surface-100); color: var(--lx-ink); }
+        .card-icon.blue { background: var(--lx-brand-blue-tint); color: var(--lx-brand-blue); }
+        .card-icon.green { background: rgba(40, 167, 69, 0.1); color: var(--lx-success-text); }
 
         .card h3 {
-            font-size: 1rem;
-            color: var(--anthracite);
+            font-size: 1.125rem;
+            color: var(--lx-ink);
         }
 
         .card p {
             font-size: 0.875rem;
-            color: var(--text-muted);
+            color: var(--lx-ink-muted);
             margin-bottom: 1rem;
         }
 
@@ -355,7 +372,7 @@
             display: flex;
             gap: 1rem;
             font-size: 0.75rem;
-            color: var(--mid-gray);
+            color: var(--lx-ink-subtle);
         }
 
         .card-meta span {
@@ -364,17 +381,19 @@
             gap: 0.25rem;
         }
 
+        .card-meta .material-symbols-rounded {
+            font-size: 1rem;
+        }
+
         /* Mapping Arrow */
         .mapping-arrow {
             display: flex;
             align-items: center;
             gap: 1rem;
             padding: 1.5rem;
-            background: white;
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
+            background: var(--lx-surface-000);
+            border-radius: var(--lx-radius-sm);
             margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px var(--card-shadow);
         }
 
         .mapping-side {
@@ -384,42 +403,38 @@
         }
 
         .mapping-side.jira {
-            background: rgba(47, 153, 164, 0.1);
-            border-radius: 8px;
+            background: var(--lx-brand-blue-tint);
+            border-radius: var(--lx-radius-sm);
         }
 
         .mapping-side.op {
-            background: rgba(255, 77, 0, 0.08);
-            border-radius: 8px;
+            background: var(--lx-surface-100);
+            border-radius: var(--lx-radius-sm);
         }
 
         .mapping-side h4 {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
+            font-size: 0.875rem;
+            color: var(--lx-ink-muted);
             margin-bottom: 0.5rem;
         }
 
         .mapping-side .entity {
             font-size: 1.25rem;
             font-weight: 600;
-            color: var(--text-dark);
+            color: var(--lx-ink);
         }
 
         .arrow-icon {
             font-size: 1.5rem;
-            color: var(--success);
+            color: var(--lx-ink);
         }
 
         /* Accordion */
         .accordion {
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
+            border-radius: var(--lx-radius-sm);
             overflow: hidden;
             margin-bottom: 1rem;
-            background: white;
-            box-shadow: 0 2px 8px var(--card-shadow);
+            background: var(--lx-surface-000);
         }
 
         .accordion-header {
@@ -427,21 +442,21 @@
             align-items: center;
             gap: 1rem;
             padding: 1rem 1.25rem;
-            background: var(--light-bg);
+            background: var(--lx-surface-000);
             cursor: pointer;
-            transition: background-color 0.15s;
+            transition: box-shadow 0.15s;
             user-select: none;
         }
 
         .accordion-header::-webkit-details-marker { display: none; }
 
         .accordion-header:hover {
-            background: var(--light-gray);
+            box-shadow: var(--lx-ring-hover);
         }
 
         .accordion[open] > .accordion-header {
-            border-bottom: 1px solid var(--border-subtle);
-            background: white;
+            border-bottom: 1px solid var(--lx-line);
+            background: var(--lx-surface-000);
         }
 
         .accordion-toggle {
@@ -450,10 +465,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 4px;
-            background: var(--light-gray);
-            color: var(--mid-gray);
-            font-size: 0.75rem;
+            border-radius: var(--lx-radius-sm);
+            background: var(--lx-surface-100);
+            color: var(--lx-ink-subtle);
+            font-size: 1.125rem;
+        }
+
+        /* Drawn with borders so the chevron does not depend on the icon font */
+        .accordion-toggle::before {
+            content: '';
+            width: 0.4375rem;
+            height: 0.4375rem;
+            margin-left: -0.1875rem;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(-45deg);
         }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -462,8 +488,8 @@
 
         .accordion[open] > .accordion-header .accordion-toggle {
             transform: rotate(90deg);
-            background: var(--turquoise);
-            color: white;
+            background: var(--lx-brand-blue);
+            color: var(--lx-on-blue);
         }
 
         .accordion-title {
@@ -471,27 +497,27 @@
         }
 
         .accordion-title h4 {
-            font-family: 'Raleway', sans-serif;
+            font-family: var(--lx-font-display);
             font-size: 1rem;
-            color: var(--anthracite);
+            color: var(--lx-ink);
         }
 
         .accordion-title span {
             font-size: 0.8125rem;
-            color: var(--text-muted);
+            color: var(--lx-ink-muted);
         }
 
         .accordion-badge {
             font-size: 0.75rem;
             padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            background: var(--light-gray);
-            color: var(--mid-gray);
+            border-radius: var(--lx-radius-sm);
+            background: var(--lx-surface-100);
+            color: var(--lx-ink-subtle);
         }
 
         .accordion-content {
             padding: 1.25rem;
-            background: white;
+            background: var(--lx-surface-000);
         }
 
         /* Tables */
@@ -507,76 +533,73 @@
         }
 
         thead {
-            background: var(--light-bg);
+            background: var(--lx-surface-100);
         }
 
         th {
             text-align: left;
             padding: 0.75rem 1rem;
-            font-family: 'Raleway', sans-serif;
-            font-weight: 600;
-            color: var(--anthracite);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid var(--border-subtle);
+            font-family: var(--lx-font-display);
+            font-weight: 700;
+            color: var(--lx-ink);
+            font-size: 0.8125rem;
+            border-bottom: 1px solid var(--lx-line-strong);
         }
 
         td {
             padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--lx-line);
             vertical-align: top;
         }
 
         tr:hover td {
-            background: var(--light-gray);
+            background: var(--lx-surface-100);
         }
 
         .jira-col {
-            color: var(--turquoise);
+            color: var(--lx-brand-blue);
             font-weight: 500;
         }
 
         .op-col {
-            color: var(--orange);
-            font-weight: 500;
+            color: var(--lx-ink);
+            font-weight: 600;
         }
 
         .type-badge {
             display: inline-block;
             font-size: 0.6875rem;
             padding: 0.125rem 0.375rem;
-            border-radius: 3px;
-            font-family: 'JetBrains Mono', monospace;
-            background: var(--light-gray);
-            color: var(--text-muted);
+            border-radius: var(--lx-radius-sm);
+            font-family: var(--lx-font-mono);
+            background: var(--lx-surface-100);
+            color: var(--lx-ink-muted);
         }
 
-        .type-badge.string { background: #e5f2f3; color: #215c63; }
+        .type-badge.string { background: #e9effd; color: #1d4ed8; }
         .type-badge.int { background: #e5f4e8; color: #1a683d; }
-        .type-badge.date { background: #ffede5; color: #943900; }
-        .type-badge.user { background: rgba(88, 89, 97, 0.12); color: var(--anthracite); }
+        .type-badge.date { background: #f0ece3; color: #3d4048; }
+        .type-badge.user { background: rgba(21, 23, 28, 0.08); color: var(--lx-ink); }
         .type-badge.list { background: #fcf3d7; color: #695000; }
-        .type-badge.bool { background: #e5f2f3; color: #215c63; }
+        .type-badge.bool { background: #e9effd; color: #1d4ed8; }
 
         /* Code blocks */
         code {
             font-size: 0.8125rem;
             padding: 0.125rem 0.375rem;
-            background: rgba(47, 153, 164, 0.1);
-            border-radius: 3px;
-            color: var(--turquoise);
+            background: var(--lx-brand-blue-tint);
+            border-radius: var(--lx-radius-sm);
+            color: #1d4ed8;
         }
 
         pre {
-            background: var(--dark);
-            border-radius: 8px;
+            background: var(--lx-surface-inverse);
+            border-radius: var(--lx-radius-sm);
             padding: 1rem;
             overflow-x: auto;
             font-size: 0.8125rem;
             line-height: 1.6;
-            border: 1px solid var(--border-subtle);
-            color: #f8f9fa;
+            color: var(--lx-surface-100);
         }
 
         pre code {
@@ -607,7 +630,7 @@
             left: 50%;
             width: 100%;
             height: 2px;
-            background: var(--border-subtle);
+            background: var(--lx-line);
         }
 
         .phase-step:last-child::after {
@@ -618,48 +641,47 @@
             width: 40px;
             height: 40px;
             margin: 0 auto 0.75rem;
-            background: white;
-            border: 2px solid var(--border-subtle);
+            background: var(--lx-surface-000);
+            border: 2px solid var(--lx-line-strong);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Raleway', sans-serif;
-            font-weight: 600;
-            color: var(--anthracite);
+            font-family: var(--lx-font-display);
+            font-weight: 700;
+            color: var(--lx-ink);
             position: relative;
             z-index: 1;
         }
 
         .phase-step.active .phase-number {
-            background: var(--turquoise);
-            border-color: var(--turquoise);
-            color: white;
+            background: var(--lx-brand-blue);
+            border-color: var(--lx-brand-blue);
+            color: var(--lx-on-blue);
         }
 
         .phase-step h5 {
             font-size: 0.875rem;
-            color: var(--text-dark);
+            color: var(--lx-ink);
             margin-bottom: 0.25rem;
         }
 
         .phase-step p {
             font-size: 0.75rem;
-            color: var(--text-muted);
+            color: var(--lx-ink-muted);
         }
 
         /* Quick reference box */
         .quick-ref {
-            background: rgba(47, 153, 164, 0.05);
-            border: 1px solid rgba(47, 153, 164, 0.2);
-            border-radius: 12px;
+            background: var(--lx-surface-000);
+            border-radius: var(--lx-radius-sm);
             padding: 1.5rem;
             margin: 2rem 0;
         }
 
         .quick-ref h4 {
-            font-size: 0.875rem;
-            color: var(--turquoise);
+            font-size: 1rem;
+            color: var(--lx-ink);
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -675,7 +697,7 @@
 
         .quick-ref li {
             font-size: 0.875rem;
-            color: var(--text-dark);
+            color: var(--lx-ink);
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -683,22 +705,49 @@
 
         .quick-ref li::before {
             content: '→';
-            color: var(--success);
+            color: var(--lx-brand-blue);
         }
 
-        /* Footer */
+        /* Footer - Lufox: dark surface */
         footer {
-            border-top: 1px solid var(--border-subtle);
-            padding: 2rem 0;
+            background: var(--lx-surface-inverse);
+            color: var(--lx-ink-subtle-dark);
+            padding: 2.5rem 0;
             margin-top: 4rem;
+        }
+
+        .footer-logo {
+            display: block;
+            height: 24px;
+            width: auto;
+            margin-bottom: 1.25rem;
         }
 
         .footer-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
             font-size: 0.875rem;
-            color: var(--text-muted);
+            color: var(--lx-ink-subtle-dark);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        footer a {
+            color: var(--lx-ink-subtle-dark);
+        }
+
+        footer a:hover {
+            color: var(--lx-brand-blue-light);
+        }
+
+        footer :focus-visible {
+            outline-color: var(--lx-brand-blue-light);
         }
 
         /* Mobile responsiveness */
@@ -732,7 +781,7 @@
         @media (max-width: 640px) {
             .header-content {
                 flex-direction: column;
-                text-align: center;
+                align-items: flex-start;
             }
 
             .search-box {
@@ -752,8 +801,12 @@
             }
         }
 
+        /* Readable text on status fills set inline */
+        [style*="background: var(--lx-danger)"] { color: #FFFFFF; }
+        [style*="background: var(--lx-warning)"] { color: var(--lx-ink); }
+
         /* Utility classes */
-        .highlight { background: rgba(47, 153, 164, 0.15); }
+        .highlight { background: var(--lx-brand-blue-tint); }
     </style>
 </head>
 <body>
@@ -761,7 +814,7 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <div class="logo-icon">J2O</div>
+                    <img class="logo-mark" src="assets/lufox_horizontal_schwarz-blau.svg" alt="Lufox" width="128" height="32">
                     <div class="logo-text">
                         <h1>Migration Reference</h1>
                         <span>Lufox • Jira to OpenProject Field Mapping</span>
@@ -776,189 +829,189 @@
 
     <div class="container">
         <main>
-            <nav class="sidebar">
+            <nav class="sidebar" aria-label="Sections">
                 <div class="nav-section">
                     <div class="nav-section-title">Overview</div>
                     <a href="#overview" class="nav-link active">
-                        <span class="nav-icon">◉</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">list_alt</span>
                         Quick Reference
                     </a>
                     <a href="#terminology" class="nav-link">
-                        <span class="nav-icon">⇄</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">swap_horiz</span>
                         Terminology
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Foundation</div>
                     <a href="#users" class="nav-link">
-                        <span class="nav-icon">👤</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">person</span>
                         Users
                     </a>
                     <a href="#groups" class="nav-link">
-                        <span class="nav-icon">👥</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">group</span>
                         Groups
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Organization</div>
                     <a href="#companies" class="nav-link">
-                        <span class="nav-icon">🏢</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">apartment</span>
                         Companies (Tempo)
                     </a>
                     <a href="#accounts" class="nav-link">
-                        <span class="nav-icon">💰</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">payments</span>
                         Accounts (Tempo)
                     </a>
                     <a href="#projects" class="nav-link">
-                        <span class="nav-icon">📁</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">folder</span>
                         Projects
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Configuration</div>
                     <a href="#custom-fields" class="nav-link">
-                        <span class="nav-icon">⚙</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">settings</span>
                         Custom Fields
                     </a>
                     <a href="#issue-types" class="nav-link">
-                        <span class="nav-icon">🏷</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">label</span>
                         Issue Types
                     </a>
                     <a href="#statuses" class="nav-link">
-                        <span class="nav-icon">◐</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">contrast</span>
                         Statuses
                     </a>
                     <a href="#priorities" class="nav-link">
-                        <span class="nav-icon">⚡</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">bolt</span>
                         Priorities
                     </a>
                     <a href="#resolutions" class="nav-link">
-                        <span class="nav-icon">✓</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">check_circle</span>
                         Resolutions
                     </a>
                     <a href="#workflows" class="nav-link">
-                        <span class="nav-icon">⇢</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">arrow_right_alt</span>
                         Workflows
                     </a>
                     <a href="#security-levels" class="nav-link">
-                        <span class="nav-icon">🔒</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">lock</span>
                         Security Levels
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Core Content</div>
                     <a href="#work-packages" class="nav-link">
-                        <span class="nav-icon">📋</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">assignment</span>
                         Work Packages
                     </a>
                     <a href="#attachments" class="nav-link">
-                        <span class="nav-icon">📎</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">attach_file</span>
                         Attachments
                     </a>
                     <a href="#comments" class="nav-link">
-                        <span class="nav-icon">💬</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">chat</span>
                         Comments/Journals
                     </a>
                     <a href="#issue-history" class="nav-link">
-                        <span class="nav-icon">📜</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">history</span>
                         Issue History
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Classification</div>
                     <a href="#labels" class="nav-link">
-                        <span class="nav-icon">🏷</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">label</span>
                         Labels / Tags
                     </a>
                     <a href="#components" class="nav-link">
-                        <span class="nav-icon">📦</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">inventory_2</span>
                         Components
                     </a>
                     <a href="#versions" class="nav-link">
-                        <span class="nav-icon">🎯</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">flag</span>
                         Versions
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Relationships</div>
                     <a href="#relations" class="nav-link">
-                        <span class="nav-icon">🔗</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">link</span>
                         Issue Links
                     </a>
                     <a href="#watchers" class="nav-link">
-                        <span class="nav-icon">👁</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">visibility</span>
                         Watchers
                     </a>
                     <a href="#votes" class="nav-link">
-                        <span class="nav-icon">👍</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">thumb_up</span>
                         Votes
                     </a>
                     <a href="#remote-links" class="nav-link">
-                        <span class="nav-icon">🌐</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">language</span>
                         Remote Links
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Time & Effort</div>
                     <a href="#time-entries" class="nav-link">
-                        <span class="nav-icon">⏱</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">timer</span>
                         Time Entries
                     </a>
                     <a href="#estimates" class="nav-link">
-                        <span class="nav-icon">📐</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">straighten</span>
                         Estimates
                     </a>
                     <a href="#story-points" class="nav-link">
-                        <span class="nav-icon">🎲</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">casino</span>
                         Story Points
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Agile</div>
                     <a href="#sprints" class="nav-link">
-                        <span class="nav-icon">🔄</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">sync</span>
                         Sprints
                     </a>
                     <a href="#epics" class="nav-link">
-                        <span class="nav-icon">📊</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">bar_chart</span>
                         Epics
                     </a>
                     <a href="#boards" class="nav-link">
-                        <span class="nav-icon">📌</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">push_pin</span>
                         Agile Boards
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Add-ons</div>
                     <a href="#simpletasks" class="nav-link">
-                        <span class="nav-icon">✓</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">check_circle</span>
                         Simple Tasklists
                     </a>
                     <a href="#tempo" class="nav-link">
-                        <span class="nav-icon">⏰</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">alarm</span>
                         Tempo Timesheets
                     </a>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Partial / Not Migrated</div>
                     <a href="#not-migrated" class="nav-link">
-                        <span class="nav-icon">⚠</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">warning</span>
                         Overview
                     </a>
                     <a href="#dashboards" class="nav-link">
-                        <span class="nav-icon">📈</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">trending_up</span>
                         Dashboards
                     </a>
                     <a href="#filters" class="nav-link">
-                        <span class="nav-icon">🔍</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">search</span>
                         Filters
                     </a>
                     <a href="#schemes" class="nav-link">
-                        <span class="nav-icon">⚙</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">settings</span>
                         Schemes
                     </a>
                     <a href="#automation" class="nav-link">
-                        <span class="nav-icon">🤖</span>
+                        <span class="nav-icon material-symbols-rounded" aria-hidden="true">smart_toy</span>
                         Automation
                     </a>
                 </div>
@@ -976,7 +1029,7 @@
                     </div>
 
                     <div class="quick-ref">
-                        <h4>⚡ Key Terminology Translations</h4>
+                        <h4><span class="material-symbols-rounded" aria-hidden="true">bolt</span> Key Terminology Translations</h4>
                         <ul>
                             <li><strong>Issue</strong> → Work Package</li>
                             <li><strong>Issue Type</strong> → Type</li>
@@ -996,52 +1049,52 @@
                     <div class="card-grid">
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-icon orange">👤</div>
+                                <div class="card-icon orange material-symbols-rounded" aria-hidden="true">person</div>
                                 <h3>Users & Groups</h3>
                             </div>
                             <p>User accounts, display names, avatars, and group memberships with provenance tracking.</p>
                             <div class="card-meta">
-                                <span>📄 2 components</span>
-                                <span>🔗 Foundation</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">description</span> 2 components</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">link</span> Foundation</span>
                             </div>
                         </div>
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-icon blue">🏢</div>
+                                <div class="card-icon blue material-symbols-rounded" aria-hidden="true">apartment</div>
                                 <h3>Tempo → Projects</h3>
                             </div>
                             <p>Tempo Customers become top-level projects; Accounts become custom field values.</p>
                             <div class="card-meta">
-                                <span>📄 3 components</span>
-                                <span>🔗 Organization</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">description</span> 3 components</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">link</span> Organization</span>
                             </div>
                         </div>
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-icon green">📋</div>
+                                <div class="card-icon green material-symbols-rounded" aria-hidden="true">assignment</div>
                                 <h3>Work Packages</h3>
                             </div>
                             <p>Two-phase migration for proper attachment URL conversion and cross-reference resolution.</p>
                             <div class="card-meta">
-                                <span>📄 3 phases</span>
-                                <span>🔗 Core Content</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">description</span> 3 phases</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">link</span> Core Content</span>
                             </div>
                         </div>
                         <div class="card">
                             <div class="card-header">
-                                <div class="card-icon orange">⚙</div>
+                                <div class="card-icon orange material-symbols-rounded" aria-hidden="true">settings</div>
                                 <h3>Configuration</h3>
                             </div>
                             <p>Custom fields, issue types, statuses, priorities, and resolutions with type mapping.</p>
                             <div class="card-meta">
-                                <span>📄 6 components</span>
-                                <span>🔗 Metadata</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">description</span> 6 components</span>
+                                <span><span class="material-symbols-rounded" aria-hidden="true">link</span> Metadata</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Two-Phase Migration -->
-                    <h3 style="margin: 2rem 0 1rem; color: var(--light);">Two-Phase Work Package Migration</h3>
+                    <h3 style="margin: 2rem 0 1rem; color: var(--lx-ink);">Two-Phase Work Package Migration</h3>
                     <div class="phase-indicator">
                         <div class="phase-step active">
                             <div class="phase-number">1</div>
@@ -1213,7 +1266,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Core user attributes and transformations</span>
@@ -1311,7 +1364,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Matching Strategy</h4>
                                 <span>Priority order for existing user matching</span>
@@ -1319,11 +1372,11 @@
                             <span class="accordion-badge">4 methods</span>
                         </summary>
                         <div class="accordion-content">
-                            <ol style="padding-left: 1.25rem; color: var(--mid-gray);">
-                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--orange);">Provenance Key Match</strong> — <code>j2o_user_key</code> custom field (strongest)</li>
-                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--blue);">Provenance ID Match</strong> — <code>j2o_user_id</code> custom field (accountId)</li>
-                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--green);">Username Match</strong> — OP <code>login</code> matches Jira <code>name</code></li>
-                                <li><strong style="color: var(--mid-gray);">Email Match</strong> — OP <code>mail</code> matches Jira <code>emailAddress</code></li>
+                            <ol style="padding-left: 1.25rem; color: var(--lx-ink-subtle);">
+                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--lx-ink);">Provenance Key Match</strong> — <code>j2o_user_key</code> custom field (strongest)</li>
+                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--lx-brand-blue);">Provenance ID Match</strong> — <code>j2o_user_id</code> custom field (accountId)</li>
+                                <li style="margin-bottom: 0.5rem;"><strong style="color: var(--lx-success-text);">Username Match</strong> — OP <code>login</code> matches Jira <code>name</code></li>
+                                <li><strong style="color: var(--lx-ink-subtle);">Email Match</strong> — OP <code>mail</code> matches Jira <code>emailAddress</code></li>
                             </ol>
                         </div>
                     </details>
@@ -1353,7 +1406,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Group to group transformation</span>
@@ -1409,7 +1462,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Known constraints for group migration</span>
@@ -1417,7 +1470,7 @@
                             <span class="accordion-badge">3 items</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Group permissions not migrated</strong> — Jira group permissions don't map directly to OP roles</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Nested groups flattened</strong> — OP doesn't support nested group hierarchies</li>
                                 <li><strong>LDAP/AD groups</strong> — External directory groups sync separately from J2O</li>
@@ -1450,7 +1503,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Customer to project transformation</span>
@@ -1543,7 +1596,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Account to custom field transformation</span>
@@ -1615,7 +1668,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--lx-ink-muted);">
                                 <strong>Custom Field Configuration:</strong> Name: "Tempo Account", Format: string (list),
                                 is_for_all: true, Searchable: true, Filterable: true
                             </p>
@@ -1647,7 +1700,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Project attributes and custom fields</span>
@@ -1752,7 +1805,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Module Enablement</h4>
                                 <span>OpenProject modules enabled based on project characteristics</span>
@@ -1812,7 +1865,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Type Conversion Table</h4>
                                 <span>Jira schema type → OpenProject format</span>
@@ -1942,7 +1995,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--lx-ink-muted);">
                                 <strong>Fallback:</strong> If no type match found, defaults to <span class="type-badge string">text</span>
                             </p>
                         </div>
@@ -1961,7 +2014,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Default Type Mappings</h4>
                                 <span>Predefined Jira → OpenProject type translations</span>
@@ -2062,7 +2115,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--lx-ink-muted);">
                                 <strong>Matching strategy:</strong> 1) Exact name match → 2) Default mapping table → 3) Create new type with same name
                             </p>
                         </div>
@@ -2081,7 +2134,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Status Category Mapping</h4>
                                 <span>Jira category → OpenProject is_closed flag</span>
@@ -2149,7 +2202,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Priority to IssuePriority transformation</span>
@@ -2212,7 +2265,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Common Priority Mappings</h4>
                                 <span>Standard Jira priorities and colors</span>
@@ -2286,7 +2339,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Resolution to custom field transformation</span>
@@ -2335,7 +2388,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -2343,7 +2396,7 @@
                             <span class="accordion-badge">info</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Custom field type:</strong> List (select) — allows dropdown selection</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Only for resolved issues:</strong> Field only populated when Jira issue has a resolution set</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Project enablement:</strong> CF auto-enabled for projects containing resolved issues</li>
@@ -2369,15 +2422,15 @@
                             <div class="entity">Workflow</div>
                         </div>
                         <div class="arrow-icon">⇢</div>
-                        <div class="mapping-side op" style="background: linear-gradient(135deg, rgba(255,77,0,0.05), rgba(255,77,0,0.1));">
+                        <div class="mapping-side op">
                             <h4>OpenProject</h4>
-                            <div class="entity" style="color: var(--orange);">Status Transitions (Partial)</div>
+                            <div class="entity" style="color: var(--lx-ink);">Status Transitions (Partial)</div>
                         </div>
                     </div>
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What IS Migrated</h4>
                                 <span>Workflow elements that transfer</span>
@@ -2418,12 +2471,12 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What is NOT Migrated</h4>
                                 <span>Workflow elements requiring manual setup</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
                             <div class="table-wrapper">
@@ -2489,15 +2542,15 @@
                             <div class="entity">Security Level</div>
                         </div>
                         <div class="arrow-icon">⇢</div>
-                        <div class="mapping-side op" style="background: linear-gradient(135deg, rgba(255,77,0,0.05), rgba(255,77,0,0.1));">
+                        <div class="mapping-side op">
                             <h4>OpenProject</h4>
-                            <div class="entity" style="color: var(--orange);">CF: "Security Level" (Partial)</div>
+                            <div class="entity" style="color: var(--lx-ink);">CF: "Security Level" (Partial)</div>
                         </div>
                     </div>
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Security level to custom field</span>
@@ -2539,15 +2592,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Why security levels don't fully migrate</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--warning); color: var(--anthracite);">partial</span>
+                            <span class="accordion-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>No issue-level visibility in OP:</strong> OpenProject uses project-level permissions, not per-issue security</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Stored as metadata only:</strong> Security level name preserved but doesn't restrict access</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Manual setup required:</strong> To enforce access control, use OP project visibility settings or sub-projects</li>
@@ -2581,7 +2634,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Core Field Mappings</h4>
                                 <span>Issue attributes to work package fields</span>
@@ -2709,7 +2762,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--lx-ink-muted);">
                                 <strong>*Start Date Derivation Precedence:</strong><br>
                                 1) customfield_18690 → 2) customfield_12590 → 3) customfield_11490 → 4) customfield_15082 → 5) First "In Progress" transition
                             </p>
@@ -2718,7 +2771,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Content Transformations</h4>
                                 <span>Description and comment formatting changes</span>
@@ -2775,7 +2828,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Link Type Mappings</h4>
                                 <span>Jira link types to OpenProject relation types</span>
@@ -2867,7 +2920,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Worklog to time entry transformation</span>
@@ -2960,7 +3013,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Sprint to version transformation</span>
@@ -3053,7 +3106,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Epic Link Detection</h4>
                                 <span>Field search priority for epic relationship</span>
@@ -3061,13 +3114,13 @@
                             <span class="accordion-badge">4 methods</span>
                         </summary>
                         <div class="accordion-content">
-                            <ol style="padding-left: 1.25rem; color: var(--mid-gray);">
-                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--orange);">fields.epicLink</code> — Primary field</li>
-                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--blue);">fields.customfield_10008</code> — Jira default custom field</li>
-                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--green);">fields.Epic Link</code> — Named field</li>
-                                <li><code style="color: var(--mid-gray);">Case-insensitive scan</code> — "epic_link" / "epicLink"</li>
+                            <ol style="padding-left: 1.25rem; color: var(--lx-ink-subtle);">
+                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--lx-ink);">fields.epicLink</code> — Primary field</li>
+                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--lx-brand-blue);">fields.customfield_10008</code> — Jira default custom field</li>
+                                <li style="margin-bottom: 0.5rem;"><code style="color: var(--lx-success-text);">fields.Epic Link</code> — Named field</li>
+                                <li><code style="color: var(--lx-ink-subtle);">Case-insensitive scan</code> — "epic_link" / "epicLink"</li>
                             </ol>
-                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--lx-ink-muted);">
                                 <strong>Result:</strong> Child WP <code>parent_id</code> = Epic WP <code>id</code> (resolved via work_package_mapping)
                             </p>
                         </div>
@@ -3086,7 +3139,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Attachment metadata preservation</span>
@@ -3163,7 +3216,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Inline Reference Conversion</h4>
                                 <span>Post-processing for embedded images and files</span>
@@ -3171,7 +3224,7 @@
                             <span class="accordion-badge">inline_refs</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 After attachments are uploaded, inline references in work package descriptions and comments are rewritten:
                             </p>
                             <div class="table-wrapper">
@@ -3207,7 +3260,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.875rem;">
+                            <p style="color: var(--lx-ink-muted); margin-top: 1rem; font-size: 0.875rem;">
                                 <strong>Note:</strong> The <code>InlineRefsMigration</code> runs after attachment upload to match filenames
                                 and rewrite URLs in both WP descriptions and journal (comment) notes.
                             </p>
@@ -3239,7 +3292,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Comment to journal transformation</span>
@@ -3318,7 +3371,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Changes Tracked</h4>
                                 <span>What history is preserved</span>
@@ -3394,7 +3447,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Audit Trail Migration</h4>
                                 <span>Timestamp and author preservation</span>
@@ -3458,7 +3511,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Migration Strategies</h4>
                                 <span>Two approaches available</span>
@@ -3497,7 +3550,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Label to tag transformation</span>
@@ -3565,7 +3618,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Component to custom field transformation</span>
@@ -3616,7 +3669,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -3624,7 +3677,7 @@
                             <span class="accordion-badge">info</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>No native Components in OP:</strong> OpenProject doesn't have a built-in component concept</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Multi-select field:</strong> Issues with multiple components → multi-select CF</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Project-specific:</strong> Component options created per-project</li>
@@ -3658,7 +3711,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Version Object Mappings</h4>
                                 <span>Version entity transformation</span>
@@ -3715,7 +3768,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Issue-Version Links</h4>
                                 <span>How versions are assigned to work packages</span>
@@ -3774,7 +3827,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Watcher transformation</span>
@@ -3819,7 +3872,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -3827,7 +3880,7 @@
                             <span class="accordion-badge">info</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Permission required:</strong> User must have "watch" permission in project</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Notifications:</strong> Watchers receive notifications per OP settings</li>
                                 <li><strong>Self-watching:</strong> Reporter automatically watches their own issues</li>
@@ -3852,20 +3905,20 @@
                             <div class="entity">Votes</div>
                         </div>
                         <div class="arrow-icon">⇢</div>
-                        <div class="mapping-side op" style="background: linear-gradient(135deg, rgba(255,77,0,0.05), rgba(255,77,0,0.1));">
+                        <div class="mapping-side op">
                             <h4>OpenProject</h4>
-                            <div class="entity" style="color: var(--orange);">Custom Field (Partial)</div>
+                            <div class="entity" style="color: var(--lx-ink);">Custom Field (Partial)</div>
                         </div>
                     </div>
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What's Migrated</h4>
                                 <span>Vote data preservation</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--warning); color: var(--anthracite);">partial</span>
+                            <span class="accordion-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span>
                         </summary>
                         <div class="accordion-content">
                             <div class="table-wrapper">
@@ -3896,15 +3949,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Why votes don't fully migrate</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">limited</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">limited</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>No native voting in OP:</strong> OpenProject doesn't support issue voting</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Read-only:</strong> Vote count preserved but users cannot add votes in OP</li>
                                 <li><strong>Use case:</strong> Historical reference only; consider alternative prioritization methods</li>
@@ -3937,7 +3990,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Remote link transformation</span>
@@ -4011,7 +4064,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Estimate transformation</span>
@@ -4079,7 +4132,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Story points transformation</span>
@@ -4118,7 +4171,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -4126,7 +4179,7 @@
                             <span class="accordion-badge">info</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>No native Story Points in OP:</strong> Uses custom field workaround</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Agile integration:</strong> Works with OP Backlogs plugin for velocity tracking</li>
                                 <li><strong>Auto-detection:</strong> Jira story points field ID detected automatically or configurable</li>
@@ -4151,15 +4204,15 @@
                             <div class="entity">Agile Board</div>
                         </div>
                         <div class="arrow-icon">⇢</div>
-                        <div class="mapping-side op" style="background: linear-gradient(135deg, rgba(255,77,0,0.05), rgba(255,77,0,0.1));">
+                        <div class="mapping-side op">
                             <h4>OpenProject</h4>
-                            <div class="entity" style="color: var(--orange);">Board View (Partial)</div>
+                            <div class="entity" style="color: var(--lx-ink);">Board View (Partial)</div>
                         </div>
                     </div>
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What IS Migrated</h4>
                                 <span>Board elements that transfer</span>
@@ -4200,12 +4253,12 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What is NOT Migrated</h4>
                                 <span>Board elements requiring manual setup</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
                             <div class="table-wrapper">
@@ -4283,7 +4336,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Migration Details</h4>
                                 <span>How tasklist items are converted</span>
@@ -4291,7 +4344,7 @@
                             <span class="accordion-badge">simpletasks</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 The <strong>Simple Tasklists</strong> Jira add-on stores lightweight inline tasks (not Jira subtasks).
                                 The <code>SimpleTasksMigration</code> converts these to Markdown checklists:
                             </p>
@@ -4328,7 +4381,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.875rem;">
+                            <p style="color: var(--lx-ink-muted); margin-top: 1rem; font-size: 0.875rem;">
                                 <strong>Location:</strong> Checklist is appended to the WP description in a marked section "## Tasklist".
                             </p>
                         </div>
@@ -4336,15 +4389,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Features not preserved</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--warning); color: var(--anthracite);">partial</span>
+                            <span class="accordion-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Interactivity:</strong> OP checklists are not interactive (can't click to complete)</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Progress tracking:</strong> No automatic progress bar or percentage</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Notifications:</strong> No due date reminders or assignee notifications</li>
@@ -4378,7 +4431,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Tempo Accounts</h4>
                                 <span>Account structure migration</span>
@@ -4386,7 +4439,7 @@
                             <span class="accordion-badge">tempo_accounts</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 Tempo Accounts are migrated as Custom Fields on Work Packages:
                             </p>
                             <div class="table-wrapper">
@@ -4427,7 +4480,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Tempo Worklogs</h4>
                                 <span>Extended worklog fields</span>
@@ -4435,7 +4488,7 @@
                             <span class="accordion-badge">time_entries</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 Tempo-specific worklog attributes are mapped to Time Entry custom fields:
                             </p>
                             <div class="table-wrapper">
@@ -4471,15 +4524,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Not Migrated</h4>
                                 <span>Tempo features without OP equivalent</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">limited</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">limited</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Tempo Teams:</strong> Team structures not migrated</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Tempo Plans:</strong> Resource planning data not migrated</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Approval workflows:</strong> Timesheet approvals not migrated</li>
@@ -4496,8 +4549,8 @@
 
                 <!-- NOT MIGRATED Overview Section -->
                 <section id="not-migrated">
-                    <div class="section-header" style="border-left-color: var(--danger);">
-                        <div class="section-number" style="background: var(--danger);">!</div>
+                    <div class="section-header" style="border-left-color: var(--lx-danger);">
+                        <div class="section-number" style="background: var(--lx-danger);">!</div>
                         <div class="section-title">
                             <h2>Not Migrated — Overview</h2>
                             <span>Jira components without OpenProject equivalent</span>
@@ -4506,12 +4559,12 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Summary Table</h4>
                                 <span>All unmigrated components at a glance</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">15 items</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">15 items</span>
                         </summary>
                         <div class="accordion-content">
                             <div class="table-wrapper">
@@ -4527,91 +4580,91 @@
                                     <tbody>
                                         <tr>
                                             <td class="jira-col">Dashboards</td>
-                                            <td><span class="type-badge" style="background: var(--warning); color: var(--anthracite);">partial</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span></td>
                                             <td>Documented as wiki; widgets not functional</td>
                                             <td>Wiki reference created</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Filters / Saved Searches</td>
-                                            <td><span class="type-badge" style="background: var(--warning); color: var(--anthracite);">partial</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span></td>
                                             <td>Documented as wiki; JQL not executable</td>
                                             <td>Wiki reference created</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Permission Schemes</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Different permission model</td>
                                             <td>Manual setup</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Notification Schemes</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Different notification system</td>
                                             <td>Not planned</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Screen Schemes</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>OP doesn't have screen customization</td>
                                             <td>Not applicable</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Field Configurations</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>OP uses type-based field visibility</td>
                                             <td>Manual setup</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Automation Rules</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Platform-specific</td>
                                             <td>Recreate in OP</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">ScriptRunner Scripts</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Jira-specific plugin</td>
                                             <td>Not applicable</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Webhooks</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Need recreation in OP</td>
                                             <td>Manual setup</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Project Roles</td>
-                                            <td><span class="type-badge" style="background: var(--warning); color: var(--anthracite);">partial</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span></td>
                                             <td>Different role model</td>
                                             <td>Manual mapping</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Roadmaps</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Different roadmap model</td>
                                             <td>Use OP Gantt</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Apps/Plugins Data</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>Plugin-specific data</td>
                                             <td>Except Tempo (migrated)</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Issue Linking Types (custom)</td>
-                                            <td><span class="type-badge" style="background: var(--warning); color: var(--anthracite);">partial</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span></td>
                                             <td>OP has fixed relation types</td>
                                             <td>Map to standard types</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Cascading Select Options</td>
-                                            <td><span class="type-badge" style="background: var(--warning); color: var(--anthracite);">partial</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-warning); color: var(--lx-ink);">partial</span></td>
                                             <td>Flattened to single list</td>
                                             <td>Hierarchy lost</td>
                                         </tr>
                                         <tr>
                                             <td class="jira-col">Issue Ranks (GreenHopper)</td>
-                                            <td><span class="type-badge" style="background: var(--danger);">not migrated</span></td>
+                                            <td><span class="type-badge" style="background: var(--lx-danger);">not migrated</span></td>
                                             <td>OP uses different ordering</td>
                                             <td>Manual reorder</td>
                                         </tr>
@@ -4624,8 +4677,8 @@
 
                 <!-- Dashboards Section -->
                 <section id="dashboards">
-                    <div class="section-header" style="border-left-color: var(--warning);">
-                        <div class="section-number" style="background: var(--warning);">⚡</div>
+                    <div class="section-header" style="border-left-color: var(--lx-warning);">
+                        <div class="section-number" style="background: var(--lx-warning);"><span class="material-symbols-rounded" aria-hidden="true">bolt</span></div>
                         <div class="section-title">
                             <h2>Dashboards</h2>
                             <span>Partial — Documented as Wiki, widgets not functional</span>
@@ -4634,24 +4687,24 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ReportingMigration (Partial)</h4>
                                 <span>Dashboards documented in wiki pages</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--warning);">partial</span>
+                            <span class="accordion-badge" style="background: var(--lx-warning);">partial</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 The <code>ReportingMigration</code> creates wiki pages documenting dashboard configurations:
                             </p>
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Dashboard name:</strong> Preserved as wiki page title</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Gadget configuration:</strong> Each gadget's settings documented</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Layout:</strong> Grid positions documented for reference</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>JQL queries:</strong> Filter queries preserved as text</li>
                             </ul>
-                            <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.875rem;">
+                            <p style="color: var(--lx-ink-muted); margin-top: 1rem; font-size: 0.875rem;">
                                 <strong>Location:</strong> Wiki pages created in "j2o-reporting" project alongside filter documentation.
                             </p>
                         </div>
@@ -4659,15 +4712,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Widgets cannot be recreated automatically</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">blocked</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">blocked</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Different widget systems:</strong> Jira uses gadgets, OP uses built-in widgets</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>No JQL in OP:</strong> Dashboard filters rely on JQL which OP doesn't support</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Layout differences:</strong> Grid systems are incompatible</li>
@@ -4678,7 +4731,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Workaround</h4>
                                 <span>How to recreate in OpenProject</span>
@@ -4686,7 +4739,7 @@
                             <span class="accordion-badge">alternative</span>
                         </summary>
                         <div class="accordion-content">
-                            <ol style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ol style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;">Review wiki pages in j2o-reporting project for dashboard configs</li>
                                 <li style="margin-bottom: 0.5rem;">Use <strong>OP Project Overview</strong> page with customizable widgets</li>
                                 <li style="margin-bottom: 0.5rem;">Create <strong>Saved Queries</strong> (My Page → Add widget)</li>
@@ -4699,8 +4752,8 @@
 
                 <!-- Filters Section -->
                 <section id="filters">
-                    <div class="section-header" style="border-left-color: var(--warning);">
-                        <div class="section-number" style="background: var(--warning);">⚡</div>
+                    <div class="section-header" style="border-left-color: var(--lx-warning);">
+                        <div class="section-number" style="background: var(--lx-warning);"><span class="material-symbols-rounded" aria-hidden="true">bolt</span></div>
                         <div class="section-title">
                             <h2>Filters / Saved Searches</h2>
                             <span>Partial — Documented as Wiki, JQL not executable</span>
@@ -4709,15 +4762,15 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ReportingMigration (Partial)</h4>
                                 <span>Filters documented in wiki pages</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--warning);">partial</span>
+                            <span class="accordion-badge" style="background: var(--lx-warning);">partial</span>
                         </summary>
                         <div class="accordion-content">
-                            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                            <p style="color: var(--lx-ink-muted); margin-bottom: 1rem;">
                                 The <code>ReportingMigration</code> component creates a special project with wiki documentation of Jira filters:
                             </p>
                             <div class="table-wrapper">
@@ -4743,7 +4796,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="color: var(--text-muted); margin-top: 1rem; font-size: 0.875rem;">
+                            <p style="color: var(--lx-ink-muted); margin-top: 1rem; font-size: 0.875rem;">
                                 <strong>Project:</strong> Creates "j2o-reporting" (or custom name) with wiki pages documenting all filters and dashboards for reference.
                             </p>
                         </div>
@@ -4751,15 +4804,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>JQL cannot be executed in OpenProject</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">blocked</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">blocked</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>JQL syntax:</strong> Jira Query Language has no OP equivalent</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Functions:</strong> JQL functions (currentUser(), now(), etc.) don't translate</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Field names:</strong> Jira field references differ from OP</li>
@@ -4770,7 +4823,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Workaround</h4>
                                 <span>Recreating filters in OpenProject</span>
@@ -4778,7 +4831,7 @@
                             <span class="accordion-badge">alternative</span>
                         </summary>
                         <div class="accordion-content">
-                            <ol style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ol style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;">Review wiki pages in j2o-reporting project</li>
                                 <li style="margin-bottom: 0.5rem;">Manually translate each JQL to OP query UI</li>
                                 <li style="margin-bottom: 0.5rem;">Save as <strong>Public Query</strong> or <strong>Private Query</strong></li>
@@ -4790,8 +4843,8 @@
 
                 <!-- Schemes Section -->
                 <section id="schemes">
-                    <div class="section-header" style="border-left-color: var(--danger);">
-                        <div class="section-number" style="background: var(--danger);">✗</div>
+                    <div class="section-header" style="border-left-color: var(--lx-danger);">
+                        <div class="section-number" style="background: var(--lx-danger);">✗</div>
                         <div class="section-title">
                             <h2>Schemes</h2>
                             <span>Not Migrated — Permission, Notification, Screen Schemes</span>
@@ -4800,15 +4853,15 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Permission Schemes</h4>
                                 <span>Why not migrated</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Different model:</strong> Jira uses scheme-based, OP uses role-based permissions</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Granularity:</strong> Jira has finer-grained permissions</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Workaround:</strong> Map Jira project roles to OP roles, configure permissions per role in Admin</li>
@@ -4818,15 +4871,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notification Schemes</h4>
                                 <span>Why not migrated</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>User-controlled:</strong> OP notifications are user-preference based</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>No scheme concept:</strong> Each user configures their own notifications</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Workaround:</strong> Document Jira schemes, provide guidance to users</li>
@@ -4836,15 +4889,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Screen / Field Configuration Schemes</h4>
                                 <span>Why not migrated</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>No screen customization:</strong> OP has fixed form layouts</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Type-based visibility:</strong> Custom fields enabled per Work Package Type</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Workaround:</strong> Configure CF visibility in Admin → Custom Fields → Types</li>
@@ -4855,8 +4908,8 @@
 
                 <!-- Automation Section -->
                 <section id="automation">
-                    <div class="section-header" style="border-left-color: var(--danger);">
-                        <div class="section-number" style="background: var(--danger);">✗</div>
+                    <div class="section-header" style="border-left-color: var(--lx-danger);">
+                        <div class="section-number" style="background: var(--lx-danger);">✗</div>
                         <div class="section-title">
                             <h2>Automation</h2>
                             <span>Not Migrated — Jira Automation, ScriptRunner, Webhooks</span>
@@ -4865,15 +4918,15 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Jira Automation Rules</h4>
                                 <span>Why not migrated</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not migrated</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not migrated</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Platform-specific:</strong> Jira Automation is a proprietary feature</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>No equivalent:</strong> OP has limited built-in automation</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Workaround:</strong> Use OP API with external automation tools (Zapier, n8n, custom scripts)</li>
@@ -4883,15 +4936,15 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ScriptRunner Scripts</h4>
                                 <span>Why not migrated</span>
                             </div>
-                            <span class="accordion-badge" style="background: var(--danger);">not applicable</span>
+                            <span class="accordion-badge" style="background: var(--lx-danger);">not applicable</span>
                         </summary>
                         <div class="accordion-content">
-                            <ul style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ul style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;"><strong>Jira-specific:</strong> ScriptRunner is a Jira marketplace app</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Groovy scripts:</strong> Cannot run in OpenProject</li>
                                 <li style="margin-bottom: 0.5rem;"><strong>Workaround:</strong> Rewrite logic using OP API or OP plugins</li>
@@ -4901,7 +4954,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle" aria-hidden="true">▶</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Webhooks</h4>
                                 <span>How to recreate</span>
@@ -4909,7 +4962,7 @@
                             <span class="accordion-badge">manual setup</span>
                         </summary>
                         <div class="accordion-content">
-                            <ol style="padding-left: 1.25rem; color: var(--text-muted);">
+                            <ol style="padding-left: 1.25rem; color: var(--lx-ink-muted);">
                                 <li style="margin-bottom: 0.5rem;">Document existing Jira webhooks and their endpoints</li>
                                 <li style="margin-bottom: 0.5rem;">Create OP webhooks in Admin → Webhooks (Enterprise feature)</li>
                                 <li style="margin-bottom: 0.5rem;">Or use OP API polling from external systems</li>
@@ -4924,14 +4977,26 @@
 
     <footer>
         <div class="container">
+            <img class="footer-logo" src="assets/lufox_horizontal_blau-weiss.svg" alt="Lufox" width="96" height="24">
             <div class="footer-content">
                 <span>J2O Migration Tool • Lufox Digital GmbH</span>
                 <span>Jira to OpenProject Migration Reference v2.1</span>
+                <nav class="footer-legal" aria-label="Legal">
+                    <a href="https://www.lufox.de/en/imprint/">Imprint</a>
+                    <a href="https://www.lufox.de/en/data-protection/">Data protection</a>
+                </nav>
             </div>
         </div>
     </footer>
 
     <script>
+        // Show the icons only once the icon font has loaded
+        if (document.fonts) {
+            document.fonts.load("20px 'Material Symbols Rounded'", 'search').then((faces) => {
+                if (faces.length) document.documentElement.classList.add('icons-ready');
+            });
+        }
+
         // Search functionality
         const searchInput = document.getElementById('search');
         searchInput.addEventListener('input', function(e) {
@@ -4939,7 +5004,10 @@
             const sections = document.querySelectorAll('section');
 
             sections.forEach(section => {
-                const text = section.textContent.toLowerCase();
+                // Icon names are ligature text; keep them out of the search
+                const copy = section.cloneNode(true);
+                copy.querySelectorAll('.material-symbols-rounded').forEach(icon => icon.remove());
+                const text = copy.textContent.toLowerCase();
                 if (query === '' || text.includes(query)) {
                     section.style.display = 'block';
                     // Highlight matches
