@@ -471,6 +471,17 @@
             font-size: 1.125rem;
         }
 
+        /* Drawn with borders so the chevron does not depend on the icon font */
+        .accordion-toggle::before {
+            content: '';
+            width: 0.4375rem;
+            height: 0.4375rem;
+            margin-left: -0.1875rem;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: rotate(-45deg);
+        }
+
         @media (prefers-reduced-motion: no-preference) {
             .accordion-toggle { transition: transform 0.2s; }
         }
@@ -1255,7 +1266,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Core user attributes and transformations</span>
@@ -1353,7 +1364,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Matching Strategy</h4>
                                 <span>Priority order for existing user matching</span>
@@ -1395,7 +1406,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Group to group transformation</span>
@@ -1451,7 +1462,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Known constraints for group migration</span>
@@ -1492,7 +1503,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Customer to project transformation</span>
@@ -1585,7 +1596,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Account to custom field transformation</span>
@@ -1689,7 +1700,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Project attributes and custom fields</span>
@@ -1794,7 +1805,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Module Enablement</h4>
                                 <span>OpenProject modules enabled based on project characteristics</span>
@@ -1854,7 +1865,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Type Conversion Table</h4>
                                 <span>Jira schema type → OpenProject format</span>
@@ -2003,7 +2014,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Default Type Mappings</h4>
                                 <span>Predefined Jira → OpenProject type translations</span>
@@ -2123,7 +2134,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Status Category Mapping</h4>
                                 <span>Jira category → OpenProject is_closed flag</span>
@@ -2191,7 +2202,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Priority to IssuePriority transformation</span>
@@ -2254,7 +2265,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Common Priority Mappings</h4>
                                 <span>Standard Jira priorities and colors</span>
@@ -2328,7 +2339,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Resolution to custom field transformation</span>
@@ -2377,7 +2388,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -2419,7 +2430,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What IS Migrated</h4>
                                 <span>Workflow elements that transfer</span>
@@ -2460,7 +2471,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What is NOT Migrated</h4>
                                 <span>Workflow elements requiring manual setup</span>
@@ -2539,7 +2550,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Security level to custom field</span>
@@ -2581,7 +2592,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Why security levels don't fully migrate</span>
@@ -2623,7 +2634,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Core Field Mappings</h4>
                                 <span>Issue attributes to work package fields</span>
@@ -2760,7 +2771,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Content Transformations</h4>
                                 <span>Description and comment formatting changes</span>
@@ -2817,7 +2828,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Link Type Mappings</h4>
                                 <span>Jira link types to OpenProject relation types</span>
@@ -2909,7 +2920,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Worklog to time entry transformation</span>
@@ -3002,7 +3013,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Sprint to version transformation</span>
@@ -3095,7 +3106,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Epic Link Detection</h4>
                                 <span>Field search priority for epic relationship</span>
@@ -3128,7 +3139,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Attachment metadata preservation</span>
@@ -3205,7 +3216,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Inline Reference Conversion</h4>
                                 <span>Post-processing for embedded images and files</span>
@@ -3281,7 +3292,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Comment to journal transformation</span>
@@ -3360,7 +3371,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Changes Tracked</h4>
                                 <span>What history is preserved</span>
@@ -3436,7 +3447,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Audit Trail Migration</h4>
                                 <span>Timestamp and author preservation</span>
@@ -3500,7 +3511,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Migration Strategies</h4>
                                 <span>Two approaches available</span>
@@ -3539,7 +3550,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Label to tag transformation</span>
@@ -3607,7 +3618,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Component to custom field transformation</span>
@@ -3658,7 +3669,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -3700,7 +3711,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Version Object Mappings</h4>
                                 <span>Version entity transformation</span>
@@ -3757,7 +3768,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Issue-Version Links</h4>
                                 <span>How versions are assigned to work packages</span>
@@ -3816,7 +3827,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Watcher transformation</span>
@@ -3861,7 +3872,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -3902,7 +3913,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What's Migrated</h4>
                                 <span>Vote data preservation</span>
@@ -3938,7 +3949,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Why votes don't fully migrate</span>
@@ -3979,7 +3990,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Remote link transformation</span>
@@ -4053,7 +4064,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Estimate transformation</span>
@@ -4121,7 +4132,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Field Mappings</h4>
                                 <span>Story points transformation</span>
@@ -4160,7 +4171,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notes</h4>
                                 <span>Implementation details</span>
@@ -4201,7 +4212,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What IS Migrated</h4>
                                 <span>Board elements that transfer</span>
@@ -4242,7 +4253,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>What is NOT Migrated</h4>
                                 <span>Board elements requiring manual setup</span>
@@ -4325,7 +4336,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Migration Details</h4>
                                 <span>How tasklist items are converted</span>
@@ -4378,7 +4389,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Features not preserved</span>
@@ -4420,7 +4431,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Tempo Accounts</h4>
                                 <span>Account structure migration</span>
@@ -4469,7 +4480,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Tempo Worklogs</h4>
                                 <span>Extended worklog fields</span>
@@ -4513,7 +4524,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Not Migrated</h4>
                                 <span>Tempo features without OP equivalent</span>
@@ -4548,7 +4559,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Summary Table</h4>
                                 <span>All unmigrated components at a glance</span>
@@ -4676,7 +4687,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ReportingMigration (Partial)</h4>
                                 <span>Dashboards documented in wiki pages</span>
@@ -4701,7 +4712,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>Widgets cannot be recreated automatically</span>
@@ -4720,7 +4731,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Workaround</h4>
                                 <span>How to recreate in OpenProject</span>
@@ -4751,7 +4762,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ReportingMigration (Partial)</h4>
                                 <span>Filters documented in wiki pages</span>
@@ -4793,7 +4804,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Limitations</h4>
                                 <span>JQL cannot be executed in OpenProject</span>
@@ -4812,7 +4823,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Workaround</h4>
                                 <span>Recreating filters in OpenProject</span>
@@ -4842,7 +4853,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Permission Schemes</h4>
                                 <span>Why not migrated</span>
@@ -4860,7 +4871,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Notification Schemes</h4>
                                 <span>Why not migrated</span>
@@ -4878,7 +4889,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Screen / Field Configuration Schemes</h4>
                                 <span>Why not migrated</span>
@@ -4907,7 +4918,7 @@
 
                     <details class="accordion" open>
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Jira Automation Rules</h4>
                                 <span>Why not migrated</span>
@@ -4925,7 +4936,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>ScriptRunner Scripts</h4>
                                 <span>Why not migrated</span>
@@ -4943,7 +4954,7 @@
 
                     <details class="accordion">
                         <summary class="accordion-header">
-                            <span class="accordion-toggle material-symbols-rounded" aria-hidden="true">chevron_right</span>
+                            <span class="accordion-toggle" aria-hidden="true"></span>
                             <div class="accordion-title">
                                 <h4>Webhooks</h4>
                                 <span>How to recreate</span>
