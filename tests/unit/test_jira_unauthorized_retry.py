@@ -94,6 +94,17 @@ def test_other_refusals_are_not_repeated(connect, method, status):
     sleep.assert_not_called()
 
 
+def test_refused_read_without_cookies_is_not_repeated(connect):
+    session, sent, sleep = connect([refused(), ok()])
+    session.cookies.clear()
+
+    with pytest.raises(JiraApiError):
+        session.request("GET", URL)
+
+    assert len(sent) == 1
+    sleep.assert_not_called()
+
+
 def test_successful_read_keeps_the_session_cookies(connect):
     session, sent, sleep = connect([ok()])
 

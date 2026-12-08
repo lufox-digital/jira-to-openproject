@@ -626,14 +626,21 @@ class JiraClient:
             """Repeat a read that Jira refuses with 401, once and without the session cookies.
 
             In full runs Jira refused single reads with 401 and an invalid-cookie notice, although
-            the token was valid and the next read succeeded.
+            the token was valid and the next read succeeded. A read sent without cookies is not
+            repeated: the repeat would be the same request, and under basic auth each refused
+            request counts towards Jira's CAPTCHA lockout.
             """
+            sent_cookies = bool(session.cookies)
             try:
                 return original_request(method, url, **kwargs)
             except Exception as exc:
-                if method.upper() != "GET" or getattr(exc, "status_code", None) != HTTP_UNAUTHORIZED:
+                if (
+                    not sent_cookies
+                    or method.upper() != "GET"
+                    or getattr(exc, "status_code", None) != HTTP_UNAUTHORIZED
+                ):
                     raise
-                logger.warning("Jira refused a read with HTTP 401; retrying once without cookies")
+                logger.warning("Jira refused %s %s with HTTP 401 (%s); retrying once without cookies", method, url, exc)
             session.cookies.clear()
             time.sleep(UNAUTHORIZED_RETRY_SECONDS)
             return original_request(method, url, **kwargs)

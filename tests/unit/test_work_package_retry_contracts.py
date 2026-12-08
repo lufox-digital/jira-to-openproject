@@ -26,7 +26,9 @@ def page_reader(monkeypatch, replies):
     app = legacy.WorkPackageMigration.__new__(legacy.WorkPackageMigration)
     client = JiraClient.__new__(JiraClient)
     client.request_count = 0
-    session = SimpleNamespace(request=Mock(side_effect=replies), cookies=RequestsCookieJar())
+    cookies = RequestsCookieJar()
+    cookies.set("JSESSIONID", "stale")
+    session = SimpleNamespace(request=Mock(side_effect=replies), cookies=cookies)
 
     def search(_jql, **params):
         session.request("GET", "https://test.invalid/search", params=params)
