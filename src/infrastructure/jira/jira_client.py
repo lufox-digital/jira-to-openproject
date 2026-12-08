@@ -418,7 +418,6 @@ class JiraClient:
                 basic_auth=(self.jira_username, self.jira_token),
                 options={"verify": self.verify_ssl},
             )
-            self._patch_jira_client()
             logger.debug(
                 "Successfully connected using basic authentication",
             )
