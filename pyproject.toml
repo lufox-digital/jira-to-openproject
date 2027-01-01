@@ -359,3 +359,11 @@ image-build = [
     "setuptools>=84.2.1",
     "wheel>=0.48.0",
 ]
+
+[tool.uv]
+# Resolve only versions published at least three days ago. This holds for each new
+# resolve, such as Renovate's weekly refresh of uv.lock.
+# For a security fix younger than three days, add
+# exclude-newer-package = { NAME = false } and run uv lock --upgrade-package NAME.
+# Remove that line when the version is three days old.
+exclude-newer = "3 days"

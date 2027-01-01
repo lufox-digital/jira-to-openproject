@@ -5,10 +5,7 @@
   ],
   "timezone": "Europe/Berlin",
   "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": [
-      "before 4am on monday"
-    ]
+    "enabled": true
   },
   "packageRules": [
     {
