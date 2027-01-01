@@ -9,5 +9,12 @@
     "schedule": [
       "before 4am on monday"
     ]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "PostgreSQL 19 cannot start on a data volume of version 18, and version 18 is supported until 2030-11-14. A change of the major version needs a dump and a restore, so a person plans it.",
+      "matchPackageNames": ["postgres"],
+      "allowedVersions": "<19"
+    }
+  ]
 }
